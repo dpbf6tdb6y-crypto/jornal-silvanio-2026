@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jornal Silvânio Aguiar 2026</title>
+<meta name="claude:search" content="Jornal digital folheável em formato de revista: as páginas viram com o toque ou o arrastar do mouse, com setas, zoom e tela cheia. Funciona no celular e no computador. Também conhecido como flipbook ou revista digital.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1b1f27;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  body{display:flex;flex-direction:column}
+  header{flex:0 0 auto;text-align:center;padding:10px 12px 4px;font-size:15px;font-weight:600;letter-spacing:.3px}
+  #stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:4px 8px}
+  #book{box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  .page{background:#fff;overflow:hidden}
+  .page img{width:100%;height:100%;display:block;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:28px;cursor:pointer;z-index:5}
+  .arrow:hover{background:rgba(255,255,255,.28)}
+  #prev{left:6px}#next{right:6px}
+  footer{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));font-size:14px}
+  footer button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+  footer button:hover{background:rgba(255,255,255,.28)}
+  #hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:8px 14px;border-radius:20px;font-size:13px;transition:opacity .6s;pointer-events:none;z-index:6}
+  #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#1b1f27;z-index:10;font-size:16px;transition:opacity .4s}
+  @media(max-width:700px){.arrow{display:none}}
+</style>
+</head>
+<body>
+<header>Jornal Silvânio Aguiar 2026</header>
+<div id="stage">
+  <div id="load">Carregando o jornal…</div>
+  <button class="arrow" id="prev" aria-label="Página anterior">‹</button>
+  <div id="book"></div>
+  <button class="arrow" id="next" aria-label="Próxima página">›</button>
+  <div id="hint">👆 Arraste a página para folhear</div>
+</div>
+<footer>
+  <button id="first" aria-label="Capa">⏮</button>
+  <span id="count">1 / 22</span>
+  <button id="full" aria-label="Tela cheia">⛶</button>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+(function(){
+  var N=22, W=709, H=1021, ratio=W/H;
+  var book=document.getElementById('book'), stage=document.getElementById('stage');
+  for(var i=1;i<=N;i++){
+    var d=document.createElement('div'); d.className='page';
+    var im=document.createElement('img'); im.src='pages/p'+String(i).padStart(2,'0')+'.jpg'; im.alt='Página '+i; im.draggable=false;
+    if(i>2) im.loading='lazy';
+    d.appendChild(im); book.appendChild(d);
+  }
+  function size(){
+    var aw=stage.clientWidth-16, ah=stage.clientHeight-8;
+    var portrait=aw<760;
+    var pw=portrait?Math.min(aw,ah*ratio):Math.min(aw/2,ah*ratio);
+    pw=Math.max(200,Math.floor(pw));
+    return {w:pw,h:Math.floor(pw/ratio),portrait:portrait};
+  }
+  var s=size();
+  var pf=new St.PageFlip(book,{
+    width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:true,
+    maxShadowOpacity:.5,drawShadow:true,flippingTime:800,mobileScrollSupport:false,
+    startPage:0,autoSize:false
+  });
+  pf.loadFromHTML(document.querySelectorAll('.page'));
+  var count=document.getElementById('count');
+  function upd(){var p=pf.getCurrentPageIndex()+1;count.textContent=p+' / '+N;}
+  pf.on('flip',function(){upd();hideHint();});
+  document.getElementById('prev').onclick=function(){pf.flipPrev();};
+  document.getElementById('next').onclick=function(){pf.flipNext();};
+  document.getElementById('first').onclick=function(){pf.flip(0);};
+  document.getElementById('full').onclick=function(){
+    try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){}
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')pf.flipNext(); else if(e.key==='ArrowLeft')pf.flipPrev();
+  });
+  var hint=document.getElementById('hint');
+  function hideHint(){hint.style.opacity=0;}
+  setTimeout(hideHint,5000);
+  var rt;
+  window.addEventListener('resize',function(){
+    clearTimeout(rt);rt=setTimeout(function(){
+      var cur=pf.getCurrentPageIndex(); location.reload();
+    },400);
+  });
+  var first=book.querySelector('img');
+  function ready(){var l=document.getElementById('load');l.style.opacity=0;setTimeout(function(){l.remove()},400);}
+  if(first.complete)ready(); else{first.onload=ready;first.onerror=ready;}
+  setTimeout(ready,4000);
+})();
+</script>
+</body>
+</html>
