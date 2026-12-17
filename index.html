@@ -79,6 +79,7 @@
   }
   if(!ign){
     hit('v-'+day+'-'+org);
+    try{if(!localStorage.getItem('jsa_first')){localStorage.setItem('jsa_first','1');hit('n-'+org);}}catch(e){}
     try{if(localStorage.getItem('jsa_u')!==day){localStorage.setItem('jsa_u',day);hit('u-'+day+(org==='teste'?'-teste':''));}}catch(e){}
   }
   /* tempo de leitura (so conta com a aba visivel) */
