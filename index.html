@@ -79,7 +79,7 @@
   }
   if(!ign&&mark('visit')){
     hit('v-'+day+'-'+org);
-    try{if(localStorage.getItem('jsa_u')!==day){localStorage.setItem('jsa_u',day);hit('u-'+day+'-'+org);}}catch(e){}
+    try{if(localStorage.getItem('jsa_u')!==day){localStorage.setItem('jsa_u',day);hit('u-'+day+(org==='teste'?'-teste':''));}}catch(e){}
   }
   /* tempo de leitura (so conta com a aba visivel) */
   var tAcc=0,tStart=document.hidden?0:Date.now(),tSent=false;
