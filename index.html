@@ -77,7 +77,7 @@
     try{if(pf.getOrientation()==='landscape'&&p>1&&p<N)list.push(p+1);}catch(e){}
     list.forEach(function(n){if(mark('pg'+n))hit('pg-'+String(n).padStart(2,'0')+(org==='teste'?'-teste':''));});
   }
-  if(!ign&&mark('visit')){
+  if(!ign){
     hit('v-'+day+'-'+org);
     try{if(localStorage.getItem('jsa_u')!==day){localStorage.setItem('jsa_u',day);hit('u-'+day+(org==='teste'?'-teste':''));}}catch(e){}
   }
