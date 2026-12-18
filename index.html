@@ -65,10 +65,11 @@
   });
   pf.loadFromHTML(document.querySelectorAll('.page'));
   /* ---- contagem de acessos (anonima, sem cookies) ---- */
-  var NS='jsb26m4pz',API='https://abacus.jasoncameron.dev/hit/';
+  var NS='jsc26n8qw',API='https://abacus.jasoncameron.dev/hit/';
   function hit(k){try{fetch(API+NS+'/'+k,{keepalive:true,mode:'cors'}).catch(function(){});}catch(e){}}
   var ign=false;try{var qs=new URLSearchParams(location.search);if(qs.get('semcontagem')==='1')localStorage.setItem('jsa_ign','1');ign=localStorage.getItem('jsa_ign')==='1';}catch(e){}
   var org='direto';try{var o=(new URLSearchParams(location.search).get('origem')||'').toLowerCase();if(['instagram','whatsapp','facebook','teste'].indexOf(o)>-1)org=o;else if(o)org='outros';}catch(e){}
+  if(['instagram','whatsapp','facebook','teste'].indexOf(org)<0)ign=true; /* so conta quem chega pelos links com origem */
   var day=new Date(Date.now()-3*3600e3).toISOString().slice(0,10).replace(/-/g,'');
   var seen={};try{seen=JSON.parse(sessionStorage.getItem('jsb_seen')||'{}');}catch(e){}
   function mark(k){if(seen[k])return false;seen[k]=1;try{sessionStorage.setItem('jsb_seen',JSON.stringify(seen));}catch(e){}return true;}
