@@ -76,7 +76,7 @@
   function trackPage(){
     var p=pf.getCurrentPageIndex()+1,list=[p];
     try{if(pf.getOrientation()==='landscape'&&p>1&&p<N)list.push(p+1);}catch(e){}
-    list.forEach(function(n){if(mark('pg'+n))hit('pg-'+String(n).padStart(2,'0')+(org==='teste'?'-teste':''));});
+    list.forEach(function(n){if(mark(org+'pg'+n))hit('p-'+org+'-'+String(n).padStart(2,'0'));});
   }
   if(!ign){
     hit('v-'+day+'-'+org);
